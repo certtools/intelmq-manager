@@ -168,11 +168,10 @@ function redraw_queues() {
 
         let dst_queues = Object.values(bot_info.destination_queues).sort();
 
-        for (let bot of dst_queues) {
-            let [queue, count] = bot;
-            if ($(`tr:eq(${bot}) td:eq(0)`, $dq).text() === queue) {
+        for (let [index, [queue, count]] of dst_queues.entries()) {
+            if ($(`tr:eq(${index}) td:eq(0)`, $dq).text() === queue) {
                 // row exist, just update the count
-                $(`tr:eq(${bot}) td:eq(2)`, $dq).text(count);
+                $(`tr:eq(${index}) td:eq(2)`, $dq).text(count);
             } else {
                 // for some reason, dst_queues from server changed from the table
                 // let's find the table row
@@ -180,7 +179,7 @@ function redraw_queues() {
                     return $(this).text() === queue;
                 });
                 if (o.length) { // successfully found
-                    o.next().text(count);
+                    o.next().next().text(count); // skip the path column
                 } else { // not present in the table
                     // make unknown queue a new row
                     let $tr = $("<tr/>").data("bot-id", queue_overview.destination_queues[queue].parent).appendTo($dq);
