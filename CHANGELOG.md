@@ -16,6 +16,9 @@ CHANGELOG
 ### Configuration
 - Sort bots alphabetically in side menu (PR#298 by Psych0meter).
 
+### Monitor
+- Update the queue counts in the count column instead of the path column (fixes #306).
+
 3.3.0 (2024-03-01)
 ------------------
 
